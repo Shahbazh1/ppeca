@@ -6,7 +6,7 @@ export async function getLatestNews(limit = 3) {
   const res = await fetch(
     `${BASE_URL}?pagination[limit]=${limit}&sort=publishedAt:desc&populate=*`,
     {
-      cache: "no-store",
+       next: { revalidate: 300 },
     }
   );
 
