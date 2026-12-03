@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
+import NewsImageSlider from "@/src/components/latestNews/NewsImageSlider";
 
 interface PageProps {
   params: {
@@ -66,9 +66,11 @@ export default async function Page({ params }: PageProps) {
 }
 
 
-  const imageUrl = news.NewsImage?.url
-    ? `${API_BASE_URL}${news.NewsImage.url}`
-    : null;
+  const newsImages = Array.isArray(news.NewsImage)
+  ? news.NewsImage
+  : news.NewsImage
+    ? [news.NewsImage]
+    : [];
 
   return (
     <article className="min-h-screen bg-white pb-20">
@@ -108,18 +110,11 @@ export default async function Page({ params }: PageProps) {
           {news.NewsTitle}
         </h1>
 
-        {/* Featured Image */}
-        {imageUrl && (
-          <div className="relative w-full aspect-video mb-10 overflow-hidden rounded-sm">
-            <Image
-              src={imageUrl}
-              alt={news.NewsImage.alternativeText || news.NewsTitle}
-              fill
-              className="object-contain"
-              priority
-            />
-          </div>
-        )}
+        {/* Featured Images */}
+        <NewsImageSlider
+          images={newsImages}
+          title={news.NewsTitle}
+        />
 
         {/* Content Body */}
         <div className="font-['Open_Sans'] text-[#0A2540] text-[13px] sm:text-[14px] md:text-[14.5px] lg:text-[14px] xl:text-[15px] leading-[1.5] sm:leading-[1.6] md:leading-[1.7] space-y-4 whitespace-pre-wrap">
