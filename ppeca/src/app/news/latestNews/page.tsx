@@ -12,13 +12,9 @@ interface NewsItem {
   updatedAt: string;
   publishedAt: string;
   slug: string;
-  NewsImage:
-    | {
-        id: number;
-        url: string;
-        alternativeText?: string | null;
-      }[]
-    | null;
+  NewsImage: {
+    url?: string;
+  } | null;
 }
 
 // In Next.js 15+, searchParams is a Promise.
