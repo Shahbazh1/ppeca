@@ -39,7 +39,7 @@ export default function NewsImageSlider({ images, title }: Props) {
   };
 
   return (
-    <div className="relative w-full aspect-video mb-10 overflow-hidden rounded-sm bg-gray-100">
+    <div className="relative w-full aspect-video mb-10 overflow-hidden rounded-sm">
 
       <Image
         key={currentImage.id}
