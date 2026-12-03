@@ -12,9 +12,13 @@ interface NewsItem {
   updatedAt: string;
   publishedAt: string;
   slug: string;
-  NewsImage: {
-    url: string;
-  } | null;
+  NewsImage:
+    | {
+        id: number;
+        url: string;
+        alternativeText?: string | null;
+      }[]
+    | null;
 }
 
 // In Next.js 15+, searchParams is a Promise.
@@ -49,10 +53,16 @@ export default async function Home({ searchParams }: PageProps) {
     news = data.data.map((item: any) => {
       // Determine image URL; if there is no image we leave it undefined
       // so the NewsCard component can render its "No Image" placeholder.
-      const imageUrl = item.NewsImage?.url
-        ? item.NewsImage.url.startsWith("http")
-          ? item.NewsImage.url
-          : `${API_BASE_URL}${item.NewsImage.url}`
+      // Get the first image from the NewsImage array
+      const firstImage = Array.isArray(item.NewsImage)
+        ? item.NewsImage[0]
+        : item.NewsImage;
+
+      // Build the image URL
+      const imageUrl = firstImage?.url
+        ? firstImage.url.startsWith("http")
+          ? firstImage.url
+          : `https://media.ppepca.com.pk${firstImage.url}`
         : undefined;
 
       const publishedTime = new Date(item.publishedAt).toLocaleString("en-US", {
